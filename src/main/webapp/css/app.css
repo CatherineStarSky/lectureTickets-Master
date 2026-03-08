@@ -1,0 +1,79 @@
+/* 全局样式 - 无图片依赖 */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; }
+body { background: #f0f2f5; overflow-y: auto; min-height: 100vh; }
+
+/* 顶部栏 */
+.app-header { height: 48px; background: #1a5fb4; color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; }
+.app-header .title { font-size: 16px; font-weight: bold; }
+.app-header a { color: #fff; text-decoration: none; font-size: 12px; }
+.app-header a:hover { text-decoration: underline; }
+
+/* 主内容区 */
+.app-main { max-width: 640px; margin: 20px auto; padding: 16px; }
+
+/* 登录/注册弹窗 - 居中、小字体、可滚动 */
+.modal-overlay { position: fixed; left: 0; top: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 1000; display: flex; align-items: center; justify-content: center; overflow-y: auto; }
+.modal-box { background: #fff; border-radius: 8px; width: 90%; max-width: 360px; max-height: 90vh; overflow-y: auto; box-shadow: 0 4px 20px rgba(0,0,0,0.15); }
+.modal-header { padding: 12px 16px; background: linear-gradient(135deg, #1a5fb4, #3584e4); color: #fff; font-size: 14px; font-weight: bold; border-radius: 8px 8px 0 0; display: flex; justify-content: space-between; align-items: center; }
+.modal-close { cursor: pointer; font-size: 20px; line-height: 1; }
+.modal-body { padding: 16px; font-size: 11px; }
+.modal-body .row { margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+.modal-body .row label { width: 80px; flex-shrink: 0; color: #333; font-size: 11px; }
+.modal-body .row input[type="text"], .modal-body .row input[type="password"], .modal-body .row input[type="email"] { flex: 1; min-width: 0; padding: 6px 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 11px; }
+.modal-body .row .radio-group { display: flex; gap: 16px; }
+.modal-body .row .radio-group label { width: auto; }
+.modal-body .btn { width: 100%; padding: 8px; background: #1a5fb4; color: #fff; border: none; border-radius: 4px; cursor: pointer; font-size: 12px; }
+.modal-body .btn:hover { background: #3584e4; }
+.modal-body .link { color: #1a5fb4; cursor: pointer; font-size: 11px; margin-top: 8px; display: inline-block; }
+.modal-body .link:hover { text-decoration: underline; }
+
+/* 功能按钮入口 */
+.entry-btns { display: flex; flex-direction: column; gap: 12px; }
+.entry-btn { display: block; padding: 14px 20px; background: #fff; border: 1px solid #ddd; border-radius: 8px; text-align: center; text-decoration: none; color: #333; font-size: 14px; box-shadow: 0 1px 4px rgba(0,0,0,0.05); transition: all 0.2s; }
+.entry-btn:hover { background: #f8f9fa; border-color: #1a5fb4; color: #1a5fb4; }
+.entry-btn.primary { background: #1a5fb4; color: #fff; border-color: #1a5fb4; }
+.entry-btn.primary:hover { background: #3584e4; }
+
+/* 表单页面 - 对齐输入框 */
+.form-page .form-group { margin-bottom: 12px; display: flex; align-items: flex-start; }
+.form-page .form-group label { width: 140px; flex-shrink: 0; padding-top: 6px; font-size: 12px; }
+.form-page .form-group input, .form-page .form-group textarea { flex: 1; max-width: 400px; padding: 6px 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 12px; }
+.form-page .form-group textarea { min-height: 80px; resize: vertical; }
+.form-page .form-actions { margin-top: 24px; padding-top: 16px; border-top: 1px solid #eee; }
+.form-page .form-actions .btn { padding: 10px 24px; background: #1a5fb4; color: #fff; border: none; border-radius: 4px; cursor: pointer; font-size: 13px; }
+.form-page .form-actions .btn:hover { background: #3584e4; }
+
+/* 新闻式讲坛列表 */
+.forum-list { display: flex; flex-direction: column; gap: 12px; }
+.forum-card { display: flex; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.08); text-decoration: none; color: inherit; border: 1px solid #eee; }
+.forum-card:hover { border-color: #1a5fb4; }
+.forum-card .thumb-wrap { width: 100px; min-width: 100px; height: 70px; flex-shrink: 0; overflow: hidden; background: #e8e8e8; }
+.forum-card .thumb-wrap img { width: 100%; height: 100%; object-fit: cover; }
+.forum-card .body { flex: 1; padding: 10px 12px; overflow: hidden; }
+.forum-card .title { font-size: 13px; font-weight: bold; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.forum-card .meta { font-size: 11px; color: #888; }
+.forum-card .meta span { margin-right: 8px; }
+
+/* 讲坛详情 */
+.forum-detail { background: #fff; border-radius: 8px; padding: 20px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+.forum-detail .cover { width: 100%; max-height: 200px; object-fit: cover; border-radius: 6px; margin-bottom: 16px; background: #e8e8e8; }
+.forum-detail h2 { font-size: 18px; margin: 0 0 12px 0; }
+.forum-detail .info { font-size: 12px; color: #666; margin-bottom: 8px; }
+.forum-detail .intro { font-size: 12px; line-height: 1.6; color: #444; margin-bottom: 20px; }
+.forum-detail .btn-grab { display: inline-block; padding: 12px 32px; background: #1a5fb4; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; text-decoration: none; }
+.forum-detail .btn-grab:hover { background: #3584e4; }
+.forum-detail .btn-grab:disabled, .forum-detail .btn-grab.disabled { background: #999; cursor: not-allowed; }
+.forum-detail .actions { margin-top: 16px; }
+.forum-detail .btn-secondary { margin-left: 8px; padding: 8px 16px; background: #f0f0f0; border: 1px solid #ddd; border-radius: 4px; cursor: pointer; font-size: 12px; text-decoration: none; color: inherit; display: inline-block; }
+.forum-detail .btn-secondary:hover { background: #e8e8e8; }
+
+/* 抢票结果页 */
+.grab-page { text-align: center; padding: 40px 20px; }
+.grab-page .status { font-size: 20px; margin-bottom: 16px; font-weight: bold; }
+.grab-page .status.loading { color: #1a5fb4; }
+.grab-page .status.success { color: #2ca02c; }
+.grab-page .status.fail { color: #c70c0c; }
+.grab-page .msg { font-size: 13px; color: #666; margin-bottom: 24px; }
+.grab-page .btn-home { display: inline-block; padding: 10px 24px; background: #1a5fb4; color: #fff; border-radius: 6px; text-decoration: none; font-size: 13px; }
+.grab-page .btn-home:hover { background: #3584e4; }

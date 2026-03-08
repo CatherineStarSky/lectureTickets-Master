@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="http://xmlns.jcp.org/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/persistence
+             http://xmlns.jcp.org/xml/ns/persistence/persistence_2_1.xsd"
+             version="2.1">
+
+    <persistence-unit name="model">
+        <provider>org.datanucleus.api.jdo.JDOPersistenceProvider</provider>
+        <properties>
+            <property name="datanucleus.schema.autoCreateTables" value="true"/>
+        </properties>
+        <class>lab.io.rush.model.Student</class>
+        <class>lab.io.rush.model.Counselor</class>
+        <class>lab.io.rush.model.LectureForum</class>
+        <class>lab.io.rush.model.PurchaseRecord</class>
+        <class>lab.io.rush.model.LectureWatchRecord</class>
+        <class>lab.io.rush.model.Reflection</class>
+    </persistence-unit>
+</persistence>

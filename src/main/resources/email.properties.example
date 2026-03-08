@@ -1,0 +1,14 @@
+# 邮件 SMTP 配置（用于抢票提醒）
+# 使用前请复制为 email.properties 并填写实际值（下方为示例占位符，请勿直接使用）
+# 若不需要邮件功能，可将 email.send.enable 设为 false
+
+email.send.enable=false
+spring.mail.protocol=smtp
+spring.mail.host=smtp.example.com
+spring.mail.port=465
+spring.mail.username=000000@example.com
+spring.mail.password=000000
+spring.mail.properties.mail.smtp.auth=true
+spring.mail.properties.mail.smtp.starttls.enable=false
+spring.mail.properties.mail.ssl.enable=true
+spring.mail.properties.mail.smtp.socketFactory.class=javax.net.ssl.SSLSocketFactory

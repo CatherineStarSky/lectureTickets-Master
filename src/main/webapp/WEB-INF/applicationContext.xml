@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+	<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:aop="http://www.springframework.org/schema/aop" xmlns:cache="http://www.springframework.org/schema/cache"
+	xmlns:context="http://www.springframework.org/schema/context"
+	xmlns:task="http://www.springframework.org/schema/task"
+	xmlns:tx="http://www.springframework.org/schema/tx"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.springframework.org/schema/aop   
+        http://www.springframework.org/schema/aop/spring-aop-3.0.xsd   
+        http://www.springframework.org/schema/beans   
+        http://www.springframework.org/schema/beans/spring-beans-3.0.xsd
+        http://www.springframework.org/schema/cache
+        http://www.springframework.org/schema/cache/spring-cache-3.1.xsd
+        http://www.springframework.org/schema/context   
+        http://www.springframework.org/schema/context/spring-context-3.0.xsd   
+        http://www.springframework.org/schema/mvc   
+        http://www.springframework.org/schema/mvc/spring-mvc-3.0.xsd   
+        http://www.springframework.org/schema/tx   
+        http://www.springframework.org/schema/tx/spring-tx-3.0.xsd
+        http://www.springframework.org/schema/task
+        http://www.springframework.org/schema/task/spring-task-3.0.xsd
+        http://www.springframework.org/schema/mvc
+        http://www.springframework.org/schema/mvc/spring-mvc-3.0.xsd">
+
+	<!-- 启用注解驱动（处理 @Autowired 等） -->
+	<context:annotation-config />
+
+	<!-- 导入外部的properties文件 -->
+	<context:property-placeholder location="classpath:redis.properties"
+		ignore-unresolvable="true" />
+	<context:property-placeholder location="classpath:jdbc.properties"
+		ignore-unresolvable="true" />
+		<context:property-placeholder location="classpath:email.properties"
+		ignore-unresolvable="true" />
+
+	<!-- 配置JedisPoolConfig实例 -->  
+	<bean id="poolConfig" class="redis.clients.jedis.JedisPoolConfig">
+		<property name="maxIdle" value="${redis.maxIdle}" />
+		<property name="maxWaitMillis" value="${redis.maxWait}" />
+		<property name="testOnBorrow" value="${redis.testOnBorrow}" />
+	</bean>
+
+	<!-- 配置JedisConnectionFactory -->  
+	<bean id="connectionFactory"
+		class="org.springframework.data.redis.connection.jedis.JedisConnectionFactory">
+		<property name="poolConfig" ref="poolConfig" />
+		<property name="port" value="${redis.port}" />
+		<property name="hostName" value="${redis.host}" />
+		<property name="password" value="${redis.pass}" />
+		<property name="timeout" value="${redis.timeout}"></property>
+	</bean>
+
+    <!-- 配置RedisTemplate -->  
+	<bean id="redisTemplate" class="org.springframework.data.redis.core.RedisTemplate">
+		<property name="connectionFactory" ref="connectionFactory" />
+		<property name="keySerializer">
+			<bean
+				class="org.springframework.data.redis.serializer.StringRedisSerializer" />
+		</property>
+		<property name="valueSerializer">
+			<bean
+				class="org.springframework.data.redis.serializer.JdkSerializationRedisSerializer" />
+		</property>
+	</bean>
+	
+	 <!-- 配置RedisCacheManager -->  
+    <bean id="redisCacheManager" class="org.springframework.data.redis.cache.RedisCacheManager">  
+        <constructor-arg name="redisOperations" ref="redisTemplate" />  
+        <property name="defaultExpiration" value="${redis.expiration}"/>  
+    </bean>
+
+	<!-- 缓存 Key 生成器 -->
+	<bean id="customKeyGenerator" class="lab.io.rush.cache.redis.CustomKeyGenerator" />
+
+	<!-- 启用缓存注解 -->
+	<cache:annotation-driven cache-manager="redisCacheManager" key-generator="customKeyGenerator" />
+	
+	<!-- 配置RedisCacheConfig（非 @Configuration，避免 JDK17+ cglib 问题） -->
+    <bean id="redisCacheConfig" class="lab.io.rush.cache.redis.RedisCacheConfig">  
+        <constructor-arg ref="connectionFactory" />  
+        <constructor-arg ref="redisTemplate" />  
+        <constructor-arg ref="redisCacheManager" />  
+        <constructor-arg ref="customKeyGenerator" />  
+    </bean>  
+
+	<!-- 配置数据池 -->
+	<bean id="dataSource" class="org.apache.commons.dbcp.BasicDataSource"
+		destroy-method="close">
+		<property name="driverClassName" value="${jdbc.driverClassName}" />
+		<property name="url" value="${jdbc.url}" />
+		<property name="username" value="${jdbc.username}" />
+		<property name="password" value="${jdbc.password}" />
+	</bean>
+
+	<!-- 配置 PersistenceManagerFactory（启用自动建表 datanucleus.schema.autoCreateTables） -->
+	<bean id="myPmf" class="lab.io.rush.config.DataNucleusPersistenceManagerFactoryBean"
+		destroy-method="destroy">
+		<property name="dataSource" ref="dataSource" />
+	</bean>
+
+	<!-- 配置事物管理器 -->
+	<bean id="myTxManager" class="org.springframework.orm.jdo.JdoTransactionManager">
+		<property name="persistenceManagerFactory" ref="myPmf" />
+	</bean>
+
+	<!-- 启用事务注解 -->
+	<tx:annotation-driven transaction-manager="myTxManager"></tx:annotation-driven>
+
+	<!-- 启用定时任务 -->
+	<task:annotation-driven />
+
+	<!-- StringRedisTemplate 用于抢票计数等数值操作 -->
+	<bean id="stringRedisTemplate" class="org.springframework.data.redis.core.StringRedisTemplate">
+		<property name="connectionFactory" ref="connectionFactory" />
+	</bean>
+
+	<!-- 邮件服务器 -->
+	<bean id="mailSender" class="org.springframework.mail.javamail.JavaMailSenderImpl">
+		<property name="protocol" value="${spring.mail.protocol}" />
+		<property name="host" value="${spring.mail.host}" />
+		<property name="port" value="${spring.mail.port}" />
+		<property name="username" value="${spring.mail.username}" />
+		<property name="password" value="${spring.mail.password}" />
+		<property name="javaMailProperties">
+			<props>
+				<prop key="mail.smtp.auth">true</prop>
+				<prop key="mail.smtp.starttls.enable">false</prop>
+				<prop key="mail.smtp.socketFactory.class">javax.net.ssl.SSLSocketFactory</prop>
+			</props>
+		</property>
+	</bean>
+
+	<bean id="authService" class="lab.io.rush.service.impl.AuthServiceImpl"></bean>
+	<bean id="counselorDao" class="lab.io.rush.dao.impl.CounselorDaoImpl"></bean>
+	<bean id="studentDao" class="lab.io.rush.dao.impl.StudentDaoImpl"></bean>
+	<bean id="ticketService" class="lab.io.rush.service.impl.TicketServiceImpl"></bean>
+	<bean id="lectureForumDao" class="lab.io.rush.dao.impl.LectureForumDaoImpl"></bean>
+	<bean id="purchaseRecordDao" class="lab.io.rush.dao.impl.PurchaseRecordDaoImpl"></bean>
+	<bean id="lectureService" class="lab.io.rush.service.impl.LectureServiceImpl"></bean>
+	<bean id="lectureWatchRecordDao" class="lab.io.rush.dao.impl.LectureWatchRecordDaoImpl"></bean>
+	<bean id="reflectionDao" class="lab.io.rush.dao.impl.ReflectionDaoImpl"></bean>
+	<bean id="emailService" class="lab.io.rush.service.impl.EmailServiceImpl"></bean>
+	<bean id="ticketRedisService" class="lab.io.rush.service.impl.TicketRedisServiceImpl"></bean>
+	<bean id="ticketScheduleService" class="lab.io.rush.service.impl.TicketScheduleServiceImpl"></bean>
+</beans>  

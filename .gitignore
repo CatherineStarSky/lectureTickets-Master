@@ -1,0 +1,21 @@
+*.class
+
+# Mobile Tools for Java (J2ME)
+.mtj.tmp/
+
+# Package Files #
+*.jar
+*.war
+*.ear
+
+# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
+hs_err_pid*
+
+target
+logs
+
+# 包含敏感信息的配置文件（请勿提交）
+# 使用前请参考同目录下的 *.example 文件进行配置
+src/main/resources/jdbc.properties
+src/main/resources/redis.properties
+src/main/resources/email.properties

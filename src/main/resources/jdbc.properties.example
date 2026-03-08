@@ -1,0 +1,7 @@
+# MySQL/MariaDB 连接配置
+# 使用前请复制为 jdbc.properties 并填写实际值（下方为示例占位符，请勿直接使用）
+
+jdbc.driverClassName=com.mysql.cj.jdbc.Driver
+jdbc.url=jdbc:mysql://0.0.0.0:3306/moana?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai
+jdbc.username=000000
+jdbc.password=000000
